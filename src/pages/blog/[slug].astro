@@ -1,0 +1,25 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Reading from '../../layouts/Reading.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, date } = post.data;
+---
+<Reading title={title}>
+  <a href="/blog/">← 全部文章</a>
+  <article>
+    <small>
+      <time datetime={date.toISOString()}>{date.toISOString().slice(0, 10)}</time>
+      {(post.data.draft || post.filePath?.includes('/drafts/')) && ' · 本地草稿'}
+    </small>
+    <h1>{title}</h1>
+    <Content />
+  </article>
+</Reading>

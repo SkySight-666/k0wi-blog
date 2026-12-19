@@ -1,0 +1,27 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · K0wi</title>
+  </head>
+  <body>
+    <main><slot /></main>
+  </body>
+</html>
+<style is:global>
+  :root { color-scheme: light dark; font: 17px/1.85 system-ui, sans-serif; }
+  main { max-width: 42rem; margin: 8vh auto; padding: 0 1rem 4rem; overflow-wrap: anywhere; }
+  article { margin-top: 2rem; border-top: 1px solid #8885; padding-top: 1.6rem; }
+  h1, h2 { line-height: 1.4; letter-spacing: -.025em; margin: .5em 0; }
+  h1 { font-size: clamp(1.85rem, 5vw, 2.6rem); }
+  h2 { font-size: 1.35rem; }
+  small { color: light-dark(#546270, #b4bdc7); }
+  a { color: light-dark(#025c68, #85d7d9); text-underline-offset: .2em; }
+  img { max-width: 100%; height: auto; }
+  pre { padding: 1rem; overflow-x: auto; }
+</style>

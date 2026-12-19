@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Obsidian workspace, private drafts, and local writing templates
+/vault/.obsidian/
+/vault/.trash/
+/vault/drafts/
+/vault/templates/

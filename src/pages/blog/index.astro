@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Reading from '../../layouts/Reading.astro';
+
+const posts = (await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Reading title="文章">
+  <h1>文章</h1>
+  {posts.length === 0 && <p>还没有公开的文章。</p>}
+  {posts.map(({ id, data, filePath }) => (
+    <article>
+      <small>
+        {data.date.toISOString().slice(0, 10)}
+        {(data.draft || filePath?.includes('/drafts/')) && ' · 本地草稿'}
+      </small>
+      <h2><a href={`/blog/${id}/`}>{data.title}</a></h2>
+      {data.description && <p>{data.description}</p>}
+    </article>
+  ))}
+</Reading>
